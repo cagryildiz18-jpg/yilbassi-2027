@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07101f">
+<title>2027 • Mutlu Yıllar</title>
+<style>
+:root{--gold:#ffd36a;--gold2:#ff9f1c;--ink:#07101f}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden}
+body{
+  min-height:100svh;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:radial-gradient(ellipse at 50% 35%,#18345a 0%,#0b1930 42%,#040914 100%);
+  display:grid;place-items:center;isolation:isolate;
+}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(circle at 20% 15%,#3b5c8a35,transparent 28%),radial-gradient(circle at 80% 75%,#a45c1730,transparent 30%)}
+#snow,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:4}
+.glow{position:fixed;width:min(75vw,650px);height:min(75vw,650px);border-radius:50%;filter:blur(75px);background:#e99c2b16;z-index:-1;animation:pulse 6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.18);opacity:.55}}
+main{width:min(920px,94vw);min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(22px,5vh,55px) 12px;position:relative;z-index:2}
+.eyebrow{font-size:clamp(11px,2.5vw,14px);letter-spacing:.38em;text-transform:uppercase;color:#d9e7ffb8;margin-bottom:10px}
+h1{margin:0;line-height:.92;font-size:clamp(104px,25vw,260px);font-weight:950;letter-spacing:-.075em;
+ color:#ffe7a0;background:linear-gradient(150deg,#fff9d8 4%,#ffdb77 25%,#d88a18 48%,#fff0ad 63%,#a95d08 83%,#ffe8a1 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 3px 0 #a45a08) drop-shadow(0 7px 0 #653707) drop-shadow(0 13px 12px #000b) drop-shadow(0 0 25px #ffb52b70);
+ transform:perspective(700px) rotateX(7deg);animation:float 4.5s ease-in-out infinite;position:relative}
+@keyframes float{0%,100%{transform:perspective(700px) rotateX(7deg) translateY(0)}50%{transform:perspective(700px) rotateX(3deg) translateY(-9px)}}
+.subtitle{font-size:clamp(20px,5vw,38px);font-weight:800;letter-spacing:.16em;color:#fff4d8;text-shadow:0 0 18px #ffc45c70;margin:18px 0 9px}
+.note{color:#d7e2f3b8;font-size:clamp(12px,3vw,15px);letter-spacing:.08em;margin:0 0 28px}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,2vw,16px);width:min(620px,94%);margin:0 auto}
+.unit{padding:clamp(12px,3vw,20px) 5px;border:1px solid #ffffff25;border-radius:16px;background:linear-gradient(145deg,#ffffff14,#ffffff06);box-shadow:inset 0 1px #ffffff18,0 12px 30px #0003;backdrop-filter:blur(10px)}
+.number{font-variant-numeric:tabular-nums;font-size:clamp(27px,7vw,48px);font-weight:800;color:#ffe4a0;text-shadow:0 0 16px #ffb63850}
+.label{font-size:clamp(9px,2.2vw,12px);letter-spacing:.16em;color:#dce7f5b8;margin-top:4px}
+.footer{margin-top:30px;color:#dce7f580;font-size:11px;letter-spacing:.2em}
+.spark{display:inline-block;color:var(--gold);margin:0 8px;animation:twinkle 1.8s infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:scale(.7)}}
+#celebration{display:none;position:fixed;inset:0;z-index:5;place-items:center;background:#02071355;backdrop-filter:blur(3px);padding:20px}
+#celebration.show{display:grid}
+.message{font-size:clamp(25px,7vw,56px);font-weight:900;color:#fff0c2;text-shadow:0 0 24px #ffb32d;animation:pop .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{transform:scale(.65);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:520px){
+ main{padding:28px 8px}
+ h1{font-size:clamp(94px,27vw,150px);letter-spacing:-.08em}
+ .subtitle{letter-spacing:.11em;margin-top:15px}
+ .countdown{width:96%;gap:7px}
+ .unit{border-radius:12px;padding:12px 2px}
+ .footer{margin-top:24px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ main{min-height:100svh;padding:12px}
+ h1{font-size:min(24vh,125px)}
+ .subtitle{font-size:22px;margin:7px 0}
+ .note{margin-bottom:12px}
+ .footer{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<canvas id="snow"></canvas>
+<main>
+  <div class="eyebrow">Yeni bir başlangıç • Yeni umutlar</div>
+  <h1 aria-label="2027">2027</h1>
+  <div class="subtitle">MUTLU YILLAR</div>
+  <p class="note">Işıltısı hiç sönmeyen bir yıl olsun.</p>
+  <section class="countdown" aria-label="2027 yılına geri sayım">
+    <div class="unit"><div class="number" id="days">00</div><div class="label">GÜN</div></div>
+    <div class="unit"><div class="number" id="hours">00</div><div class="label">SAAT</div></div>
+    <div class="unit"><div class="number" id="minutes">00</div><div class="label">DAKİKA</div></div>
+    <div class="unit"><div class="number" id="seconds">00</div><div class="label">SANİYE</div></div>
+  </section>
+  <div class="footer"><span class="spark">✦</span> 2027'YE HOŞ GELDİN <span class="spark">✦</span></div>
+</main>
+<div id="celebration"><div class="message">🎉 MUTLU YILLAR 2027! 🎉</div></div>
+<script>
+(() => {
+ const target = new Date('2027-01-01T00:00:00+03:00').getTime();
+ const ids=['days','hours','minutes','seconds'];
+ function tick(){
+   const diff=Math.max(0,target-Date.now());
+   const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+   ids.forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+   if(diff===0) document.getElementById('celebration').classList.add('show');
+ }
+ tick();setInterval(tick,250);
+ // Snow: density adapts to viewport and device pixel ratio.
+ const snow=document.getElementById('snow'),sc=snow.getContext('2d');
+ let W=0,H=0,dpr=1,flakes=[],bursts=[];
+ function resize(){
+   dpr=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;
+   snow.width=Math.round(W*dpr);snow.height=Math.round(H*dpr);snow.style.width=W+'px';snow.style.height=H+'px';
+   sc.setTransform(dpr,0,0,dpr,0,0);
+   const count=Math.min(130,Math.max(38,Math.round(W*H/10500)));
+   flakes=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.3+.6,v:Math.random()*1.1+.35,dr:(Math.random()-.5)*.7,a:Math.random()*.65+.25}));
+ }
+ addEventListener('resize',resize,{passive:true});resize();
+ function snowFrame(){
+   sc.clearRect(0,0,W,H);
+   for(const p of flakes){p.y+=p.v;p.x+=p.dr+Math.sin(p.y*.012)*.25;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}if(p.x>W+5)p.x=-5;if(p.x<-5)p.x=W+5;
+     sc.beginPath();sc.arc(p.x,p.y,p.r,0,Math.PI*2);sc.fillStyle=`rgba(255,255,255,${p.a})`;sc.fill();}
+   requestAnimationFrame(snowFrame);
+ }
+ snowFrame();
+})();
+</script>
+</body>
+</html>
